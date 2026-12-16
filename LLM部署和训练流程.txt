@@ -1,0 +1,68 @@
+准备工作   注意安装时就选择好保存路径，后续不可更改
+1.要安装python 环境(注意python版本一定要至少大于3.9)
+Python-3.10.8-64-bit
+检查python 版本：cmd python--version
+
+tuna.mirror中下载（清华镜像，加快下载速度）
+2.安装anacoda，修改环境变量（系统变量3个）
+anaconda
+anaconda/Scripts
+anaconda/Library/bin
+检查：anacoda promote 输入conda --version
+
+3.CPU，直接安装Pytorch（选择CPU only版本）没有GPU的选择CPU
+Anacoda Promote
+conda install pytorch==2.5.0 torchvision==0.20.0 torchaudio==2.5.0 cpuonly -c pytorch
+创建虚拟环境
+conda create -n cpu_2.5.0 python=3.10
+y
+激活虚拟环境
+conda active cpu_2.5.0
+复制pythorch安装命令
+y
+检查torch是否安装
+python
+import torch
+print(torch.__version__)
+
+
+下载VScode
+
+
+下载git
+tuna 
+Git-2.51.0-64-bit.exe
+安装过程中选择VScode作为default editior
+
+安装LLaMA-Factory
+PS C:\Users\i'ce'hao'o'o'o\Desktop> git clone --depth 1 https://github.com/hiyouga/LLaMA-Factory.git
+cd LLaMA-Factory
+
+安装大模型
+C:\Users\i'ce'hao'o'o'o\Desktop\LLaMA-Factory>pip install -e ."[torch,metrics]" -i https://mirrors.aliyun.com/pypi/simple/
+在使用 pip 安装 LLaMA-Factory 依赖时出现下载断断续续、速度极慢的问题，核心原因通常是 默认 PyPI 源（国外服务器）的网络连接不稳定，使用aliyun镜像下载
+
+检查llamafactory版本:llamafactory-cli version
+
+下载大模型
+git clone https://www.modelscope.cn/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B.git
+
+启动llamafactoryUI界面
+llamafactory-cli webui
+
+将数据集放到Llamafactory的data中，
+再放到dataset_info.json中，格式如下
+“文件名”：{
+     “file_name": "文件名.json"
+}
+
+
+
+将微调后的模型导出
+ollama create xushu_deepseekr1_1_5b -f Modelfile
+
+http://121.48.163.214:7860
+
+
+在训练过程中，数据集应该为对用户回答打分的数据，模型本身已经能够对话
+要想对话时全英的，系统提示词也应该为英语
